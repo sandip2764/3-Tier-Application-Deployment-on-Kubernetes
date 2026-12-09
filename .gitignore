@@ -1,0 +1,27 @@
+# Helm packaged charts and local overrides
+*.tgz
+three-tier-app/charts/
+three-tier-app/tmpcharts/
+values.local.yaml
+*.override.yaml
+
+# Kubernetes secrets and local configs
+*kubeconfig*
+.env
+.env.*
+
+# Python (starter-assets)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.tmp
+*.bak
+.vscode/
+.idea/

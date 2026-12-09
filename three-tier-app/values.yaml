@@ -1,0 +1,101 @@
+fullnameOverride: ""
+nameOverride: ""
+
+database:
+  image:
+    repository: postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 5432
+  auth:
+    database: appdb
+    username: appuser
+    password: changeme123
+  persistence:
+    enabled: true
+    # Leave empty to use the cluster's default StorageClass
+    storageClass: ""
+    accessMode: ReadWriteOnce
+    size: 1Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+backend:
+  replicaCount: 2
+  image:
+    repository: python
+    tag: "3.12-alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8080
+  containerPort: 8080
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+  probes:
+    readiness:
+      path: /health
+      initialDelaySeconds: 5
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    liveness:
+      path: /health
+      initialDelaySeconds: 10
+      periodSeconds: 15
+      timeoutSeconds: 2
+      failureThreshold: 3
+
+frontend:
+  replicaCount: 2
+  image:
+    repository: nginx
+    tag: "alpine"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+    # Set when service.type is NodePort (optional)
+    nodePort: null
+  containerPort: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 32Mi
+    limits:
+      cpu: 150m
+      memory: 64Mi
+  probes:
+    readiness:
+      path: /healthz
+      initialDelaySeconds: 3
+      periodSeconds: 10
+    liveness:
+      path: /healthz
+      initialDelaySeconds: 5
+      periodSeconds: 15
+
+ingress:
+  enabed: true
+  className: nginx
+  annotations: {}
+  hosts:
+    - host: ""
+      paths:
+        api: /api
+        frontend: /
+
+networkPolicy:
+  enabled: true

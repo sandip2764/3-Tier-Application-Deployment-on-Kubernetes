@@ -1,0 +1,6 @@
+apiVersion: v2
+name: three-tier-app
+description: Helm chart for a 3-tier Kubernetes application (Frontend, Backend, PostgreSQL) with Ingress and database NetworkPolicy.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

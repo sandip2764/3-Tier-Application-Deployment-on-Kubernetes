@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Tier Kubernetes Demo</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 720px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    pre {
+      background: #020617;
+      padding: 1rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>3-Tier Application on Kubernetes</h1>
+    <p>Frontend (<code>nginx:alpine</code>) &rarr; Backend (<code>python:3.12-alpine</code>) &rarr; Database (<code>postgres:16-alpine</code>)</p>
+    <button id="check-btn" onclick="fetchApi()">Query /api</button>
+    <pre id="output">Click "Query /api" to test frontend &rarr; backend &rarr; database connectivity.</pre>
+  </div>
+  <script>
+    async function fetchApi() {
+      const out = document.getElementById("output");
+      out.textContent = "Loading...";
+      try {
+        const res = await fetch("/api");
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "Request failed: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>

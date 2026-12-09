@@ -1,0 +1,16 @@
+3-Tier Application deployed!
+
+1. Check pod and service status:
+   kubectl get pods,svc,pvc,ingress,networkpolicy -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. Test the application via port-forward (or Ingress if enabled):
+   kubectl port-forward svc/{{ include "three-tier-app.frontendName" . }} 8080:{{ .Values.frontend.service.port }}
+   curl http://localhost:8080/
+   curl http://localhost:8080/api
+
+3. Verify Database NetworkPolicy (requires a NetworkPolicy-capable CNI such as Calico or Cilium):
+   # Allowed from backend pod (role=backend):
+   kubectl exec deploy/{{ include "three-tier-app.backendName" . }} -- nc -zv -w 3 {{ include "three-tier-app.databaseName" . }} {{ .Values.database.service.port }}
+
+   # Blocked from frontend pod (role=frontend):
+   kubectl exec deploy/{{ include "three-tier-app.frontendName" . }} -- nc -zv -w 3 {{ include "three-tier-app.databaseName" . }} {{ .Values.database.service.port }}

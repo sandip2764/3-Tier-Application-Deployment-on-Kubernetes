@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "three-tier-app.backendName" . }}-code
+  labels:
+    {{- include "three-tier-app.labels" . | nindent 4 }}
+    {{- include "three-tier-app.backendSelectorLabels" . | nindent 4 }}
+data:
+  server.py: |-
+{{- .Files.Get "files/server.py" | nindent 4 }}

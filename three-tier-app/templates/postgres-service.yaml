@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "three-tier-app.databaseName" . }}
+  labels:
+    {{- include "three-tier-app.labels" . | nindent 4 }}
+    {{- include "three-tier-app.databaseSelectorLabels" . | nindent 4 }}
+spec:
+  type: {{ .Values.database.service.type }}
+  ports:
+    - name: postgresql
+      port: {{ .Values.database.service.port }}
+      targetPort: postgresql
+      protocol: TCP
+  selector:
+    {{- include "three-tier-app.databaseSelectorLabels" . | nindent 4 }}
